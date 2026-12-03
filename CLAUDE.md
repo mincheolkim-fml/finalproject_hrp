@@ -38,7 +38,26 @@ Does HRP give lower out-of-sample risk than mean-variance (minimum-variance) and
 - If a stress-test period predates an ETF's inception, say so in the output.
 - Agent tests: 10 scenarios in `tests/scenarios.md`, 3 of them hostile (missing input, off-topic, prompt injection).
 
+## Build team (`.claude/agents/`)
+Claude Code is the orchestrator: it reads these rules, assigns work to the agents below and collects their results for the human, who decides, checks and approves.
+
+| Agent | Builds | Writes to |
+|---|---|---|
+| data-engineer | returns, inception-aware universe | `data/clean/`, `src/` |
+| ml-modeler | 1/N, min-var, HRP, NCO, RMT; walk-forward backtest; trials + DSR; frozen settings | `src/`, `models/`, `report/pending/` |
+| leakage-auditor | **critic with veto** — read-only; returns PASS or BLOCK | nothing (verdict is logged by the orchestrator) |
+| agent-engineer | LangGraph agents + tools from `app/agents.md` | `app/agents/`, `app/tools.py` |
+| app-builder | Streamlit app, demo mode, deploy, `tests/scenarios.md` | `app/`, `tests/` |
+| report-writer | proposal, report, slides from audited results only | `report/` documents |
+
+Flow and audit gates:
+1. data-engineer → **audit ①** → `data/clean/`
+2. ml-modeler → `report/pending/` → **audit ②** → on PASS the orchestrator moves files to `report/` and appends the verdict to `report/audit_log.md`; on BLOCK the work goes back to ml-modeler (at most 2 times, then the human decides)
+3. agent-engineer → **audit ③** (numbers only from tools, engine never re-tuned, critic can veto)
+4. app-builder → runs the 10 scenarios → **audit ④** (3 hostile scenarios blocked)
+5. report-writer → **audit ⑤** (every number matches a CSV in `report/`)
+
 ## Workflow
-- Every result passes a leakage audit before it is written to `report/`.
+- Every result passes a leakage audit before it is written to `report/`. New results go to `report/pending/` first.
 - Log each prompt given to Claude Code in `report/prompt_log.md`.
 - Deliverables: README with app URL, `src/ models/ app/ tests/`, `tests/scenarios.md`, `.claude/` build team, `report/prompt_log.md`, 5-page PDF report, 2-minute demo video, no API keys in git history.
