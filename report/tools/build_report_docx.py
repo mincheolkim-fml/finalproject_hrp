@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 sys.path.insert(0, r"C:\Users\minro\AppData\Local\Temp\claude\s\428728733939\scratchpad\pylib")
 
 from docx import Document
@@ -9,7 +9,7 @@ from docx.oxml import OxmlElement
 from docx.shared import Inches, Pt
 
 ROOT = r"C:\Users\minro\Desktop\FML\Final Project"
-OUT = ROOT + r"\report\Final_Report_P1_HRP_v2.docx"
+OUT = ROOT + r"\report\Final_Report_P1_HRP_v3.docx"
 FONT = "Times New Roman"
 
 doc = Document()
@@ -253,13 +253,10 @@ body("The 1/N portfolio has the highest Sharpe ratio in both universes (0.54), b
      "ratio should therefore be interpreted as statistically significant.")
 
 subheading("4.3. Analysis III: Crisis periods")
-body("Figure 3 shows that the source of protection differs across crises. During the 2008 financial crisis, 1/N "
-     "lost 39.4%, whereas HRP gained 4.6% with SHY and lost only 6.3% without it. During the COVID-19 crash of "
-     "2020, however, HRP without SHY lost 17.1%, compared with 9.6% for minimum-variance, because it entered "
-     "2020 with larger allocations to equities (25% against 3%) and real assets (11% against 1%). In the 2022 "
-     "rate shock, stocks and bonds fell together. Without SHY, the risk-based methods lost more than 1/N (HRP "
-     "12.1% and minimum-variance 13.6%, against 9.7% for 1/N), while with SHY they lost less (about 4–5% "
-     "against 9.4%). The crisis windows were chosen after the fact and are used for description only.")
+body("Figure 3 shows that the protection offered by HRP depends on the crisis. In the 2008 financial crisis, HRP "
+     "lost far less than 1/N (6.3% without SHY, against 39.4%). In the 2022 rate shock, however, stocks and "
+     "bonds fell together, and without SHY, HRP lost more than 1/N (12.1% against 9.7%). The crisis windows were "
+     "chosen after the fact and are used for description only.")
 
 figure(ROOT + r"\figures\fig5_crises.png",
        "Figure 3. Total return in three crisis periods (solid: with SHY; light: without SHY)")
