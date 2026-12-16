@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 sys.path.insert(0, r"C:\Users\minro\AppData\Local\Temp\claude\s\428728733939\scratchpad\pylib")
 
 from docx import Document
@@ -9,7 +9,7 @@ from docx.oxml import OxmlElement
 from docx.shared import Inches, Pt
 
 ROOT = r"C:\Users\minro\Desktop\FML\Final Project"
-OUT = ROOT + r"\report\Final_Report_P1_HRP.docx"
+OUT = ROOT + r"\report\Final_Report_P1_HRP_v2.docx"
 FONT = "Times New Roman"
 
 doc = Document()
@@ -142,22 +142,25 @@ body("The backtest is conducted as a single walk-forward pass from February 2005
      "rebalance, including that of the 1/N portfolio, incurs a transaction cost of 5 basis points per side on "
      "turnover, measured from the drifted weights to the new target weights.")
 subheading("3.2. Allocation methods")
-body("Four allocation methods are compared. All of them are long-only and fully invested, so that every method "
-     "operates under identical constraints. The 1/N portfolio assigns an equal weight to every eligible ETF. "
-     "The minimum-variance portfolio minimizes the estimated portfolio variance subject to the long-only "
-     "constraint. HRP converts correlations into the distance d = √((1 − ρ)/2), builds a hierarchical tree "
-     "using single linkage, reorders the assets so that similar ones are adjacent, and allocates capital by "
-     "recursive bisection in inverse proportion to cluster variance (López de Prado, 2016). Nested Clustered "
-     "Optimization (NCO) is included as an additional variant and is reported in a single row. Each "
-     "covariance-based method is also estimated on a correlation matrix denoised with random matrix theory "
-     "(RMT), in which eigenvalues below the Marčenko–Pastur upper bound are treated as noise and replaced by "
-     "their average.")
+body("Three allocation methods are compared. All of them are long-only and fully invested, so that every method "
+     "operates under identical constraints. The 1/N portfolio assigns an equal weight to every eligible ETF and "
+     "serves as the baseline. The minimum-variance portfolio chooses the weights that minimize the estimated "
+     "portfolio variance. HRP proceeds in three steps (López de Prado, 2016). First, it converts correlations "
+     "into the distance d = √((1 − ρ)/2) and groups the assets into a hierarchical tree, so that highly "
+     "correlated assets are joined first. Second, it reorders the assets so that similar ones are adjacent. "
+     "Third, it splits the ordered list in two repeatedly and, at each split, gives more capital to the half "
+     "with the lower variance. Because HRP only uses variances within the tree and never inverts the covariance "
+     "matrix, its weights are expected to be more stable than those of minimum-variance.")
 subheading("3.3. Controls against leakage and overfitting")
 body("Several controls ensure that the out-of-sample results are not overstated. First, no estimate uses "
      "information dated after its rebalancing date. Second, all settings, namely the 252-day look-back window, "
      "the linkage method, the long-only constraint and the transaction cost, were fixed before the backtest was "
      "run. Third, every configuration that was run is recorded, and the Deflated Sharpe Ratio (DSR) of Bailey "
-     "and López de Prado (2014) is computed from the full number of trials. Purging and embargoing are not "
+     "and López de Prado (2014) is computed from the full number of trials. In addition to the three reported "
+     "methods, two exploratory variants were run, Nested Clustered Optimization and a version of each "
+     "covariance-based method estimated on a correlation matrix denoised with random matrix theory, giving "
+     "seven configurations per universe. These variants did not change the conclusions and are omitted from "
+     "the results, but they are counted as trials in the DSR. Purging and embargoing are not "
      "required in this design, since it contains no overlapping labels and each estimation window ends before "
      "the corresponding holding period begins. Finally, an independent leakage audit recomputed the weights, "
      "the execution timing and the transaction costs, and confirmed that they match the reported results.")
@@ -178,35 +181,35 @@ body("In line with the research question, the primary metric is annualized out-o
 
 # ---------------------------------------------------------------- 4. Results
 heading("4. Results")
-body("Table 1 reports the out-of-sample performance of the four methods in both universes, and Figure 1 "
+body("Table 1 reports the out-of-sample performance of the three methods in both universes, and Figure 1 "
      "compares their volatility and maximum drawdown.")
 
 cap = para("Table 1. Out-of-sample results, February 2005 – December 2025, after transaction costs",
            italic=True, align="center", space_after=4, keep_next=True)
 rows = [
     ("20 ETFs (with SHY)", None),
-    ("Annualized volatility", ["13.1%", "1.4%", "1.9%", "1.5%"]),
-    ("Maximum drawdown", ["−41.0%", "−5.8%", "−7.6%", "−5.7%"]),
-    ("Sharpe ratio", ["0.54", "0.19", "0.23", "0.13"]),
-    ("Average monthly turnover", ["2.9%", "1.5%", "3.3%", "1.4%"]),
-    ("Effective number of assets", ["19.7", "1.1", "1.3", "1.1"]),
+    ("Annualized volatility", ["13.1%", "1.4%", "1.9%"]),
+    ("Maximum drawdown", ["−41.0%", "−5.8%", "−7.6%"]),
+    ("Sharpe ratio", ["0.54", "0.19", "0.23"]),
+    ("Average monthly turnover", ["2.9%", "1.5%", "3.3%"]),
+    ("Effective number of assets", ["19.7", "1.1", "1.3"]),
     ("19 ETFs (without SHY, post-hoc)", None),
-    ("Annualized volatility", ["13.8%", "5.2%", "6.7%", "6.1%"]),
-    ("Maximum drawdown", ["−42.9%", "−18.1%", "−19.1%", "−21.0%"]),
-    ("Sharpe ratio", ["0.54", "0.36", "0.48", "0.30"]),
-    ("Average monthly turnover", ["2.9%", "11.6%", "14.8%", "12.3%"]),
-    ("Effective number of assets", ["18.7", "2.4", "6.2", "2.7"]),
+    ("Annualized volatility", ["13.8%", "5.2%", "6.7%"]),
+    ("Maximum drawdown", ["−42.9%", "−18.1%", "−19.1%"]),
+    ("Sharpe ratio", ["0.54", "0.36", "0.48"]),
+    ("Average monthly turnover", ["2.9%", "11.6%", "14.8%"]),
+    ("Effective number of assets", ["18.7", "2.4", "6.2"]),
 ]
-t = doc.add_table(rows=1 + len(rows), cols=5)
+t = doc.add_table(rows=1 + len(rows), cols=4)
 t.style = "Table Grid"
 t.alignment = WD_TABLE_ALIGNMENT.CENTER
-widths = [Inches(2.35), Inches(0.95), Inches(1.0), Inches(0.95), Inches(0.95)]
-for j, h in enumerate(["", "1/N", "Min-variance", "HRP", "NCO"]):
+widths = [Inches(2.6), Inches(1.15), Inches(1.3), Inches(1.15)]
+for j, h in enumerate(["", "1/N", "Min-variance", "HRP"]):
     set_cell(t.rows[0].cells[j], h, bold=True, shade="D9D9D9")
 for i, (label, vals) in enumerate(rows, start=1):
     cells = t.rows[i].cells
     if vals is None:
-        merged = cells[0].merge(cells[4])
+        merged = cells[0].merge(cells[3])
         set_cell(merged, label, bold=True, italic=True, align="left", shade="F2F2F2")
     else:
         set_cell(cells[0], label, align="left")
@@ -214,11 +217,10 @@ for i, (label, vals) in enumerate(rows, start=1):
             set_cell(cells[j], v)
 for row in t.rows:
     row.cells[0].width = widths[0]
-    for j in range(1, 5):
+    for j in range(1, 4):
         if len(row.cells) > j:
             row.cells[j].width = widths[j]
-note = para("Note: Sharpe ratios are computed on returns in excess of the 3-month T-bill rate. NCO is reported as "
-            "an additional variant. Results with RMT denoising are discussed in Section 4.5.",
+note = para("Note: Sharpe ratios are computed on returns in excess of the 3-month T-bill rate.",
             italic=False, space_after=10)
 for r in note.runs:
     r.font.size = Pt(10)
@@ -227,8 +229,8 @@ figure(ROOT + r"\figures\fig1_risk_comparison.png",
        "Figure 1. Annualized volatility and maximum drawdown by method (solid: with SHY; light: without SHY)")
 
 subheading("4.1. With a cash-like asset, risk minimization becomes holding cash")
-body("In the 20-ETF universe, the average weight in SHY is 96.6% for minimum-variance, 87.9% for HRP and 96.2% "
-     "for NCO (Figure 2, top row). All three methods therefore achieve very low volatility, between 1.4% and "
+body("In the 20-ETF universe, the average weight in SHY is 96.6% for minimum-variance and 87.9% for HRP "
+     "(Figure 2, top row). Both methods therefore achieve very low volatility, between 1.4% and "
      "1.9% a year, largely because they hold a short-term Treasury fund. In this universe, the comparison "
      "reveals little about how the methods diversify across risky assets.")
 
@@ -247,7 +249,7 @@ subheading("4.3. No method beats 1/N on a risk-adjusted basis")
 body("The 1/N portfolio has the highest Sharpe ratio in both universes (0.54), but it pays for it in risk: "
      "without SHY, its volatility is about twice that of HRP (13.8% against 6.7%), and its maximum drawdown "
      "reached −41% to −43%. Moreover, after accounting for fourteen trials, no strategy has a DSR above 0.95; "
-     "the highest values are 0.90 for 1/N and 0.84–0.85 for HRP without SHY. None of the differences in Sharpe "
+     "the highest values are 0.90 for 1/N and 0.84 for HRP without SHY. None of the differences in Sharpe "
      "ratio should therefore be interpreted as statistically significant.")
 
 subheading("4.4. Crisis periods")
@@ -262,10 +264,8 @@ body("Figure 3 shows that the source of protection differs across crises. During
 figure(ROOT + r"\figures\fig5_crises.png",
        "Figure 3. Total return in three crisis periods (solid: with SHY; light: without SHY)")
 
-subheading("4.5. Effect of RMT denoising and hypothesis assessment")
-body("RMT denoising changed the results only marginally: Sharpe ratios moved by at most 0.03 and volatility by "
-     "at most 0.3 percentage points, and the denoising did not consistently reduce turnover. With respect to "
-     "the hypothesis, HRP has lower volatility than 1/N in both universes, which supports the first part. "
+subheading("4.5. Hypothesis assessment")
+body("With respect to the hypothesis, HRP has lower volatility than 1/N in both universes, which supports the first part. "
      "However, HRP has neither lower volatility nor lower turnover than minimum-variance in either universe, "
      "so the second part of the hypothesis is not supported.")
 
@@ -273,7 +273,7 @@ body("RMT denoising changed the results only marginally: Sharpe ratios moved by 
 heading("5. Product: Portfolio Builder")
 body("The frozen engine is deployed as a Streamlit application, Portfolio Builder. A user selects a set of ETFs, "
      "a date and a maximum acceptable drawdown, and a team of agents built with LangGraph responds. An "
-     "Allocation agent builds the four portfolios, a Stress agent replays the 2008 and 2020 crises, and an "
+     "Allocation agent builds the three portfolios, a Stress agent replays the 2008 and 2020 crises, and an "
      "Explainer agent describes the clusters behind HRP. A Risk agent acts as a critic with veto power: it "
      "rejects any portfolio with a single weight above 40% or a crisis drawdown beyond the user's limit, and "
      "states the reason. The user then approves or rejects the final portfolio. Every number shown in the "
@@ -281,7 +281,7 @@ body("The frozen engine is deployed as a Streamlit application, Portfolio Builde
      "every agent step is displayed as an audit trail. The engine settings are fixed in a configuration file, "
      "and the application does not re-estimate or re-tune them.")
 body("The veto rule also translates the first finding into a practical safeguard. When SHY is included in the "
-     "selection, the minimum-variance, HRP and NCO portfolios exceed the 40% limit at every rebalance, so the "
+     "selection, the minimum-variance and HRP portfolios exceed the 40% limit at every rebalance, so the "
      "Risk agent flags them as concentrated and warns the user.")
 ph = para("[To be added after the application is built: screenshots of a normal request and of a blocked hostile "
           "request, and the agent pass rate on the ten test scenarios.]", italic=True)

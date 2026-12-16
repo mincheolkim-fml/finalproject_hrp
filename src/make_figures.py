@@ -31,7 +31,7 @@ LABEL = {"equal_weight": "1/N", "min_var_raw": "Min-variance", "hrp_raw": "HRP",
          "nco_rmt": "NCO (RMT)"}
 COLOR = {"equal_weight": "#6b7280", "min_var_raw": "#2563eb", "hrp_raw": "#16a34a",
          "nco_raw": "#d97706"}
-MAIN4 = ["equal_weight", "min_var_raw", "hrp_raw", "nco_raw"]
+SHOWN = ["equal_weight", "min_var_raw", "hrp_raw"]   # NCO and RMT runs are counted as trials but not plotted
 UNI_TITLE = {"main": "20 ETFs (with SHY)", "ex_shy": "19 ETFs (without SHY)"}
 CLASS_COLOR = {"Equity": "#2563eb", "Credit": "#9333ea", "Treasuries": "#16a34a",
                "Real assets": "#d97706", "SHY (cash-like)": "#94a3b8"}
@@ -58,18 +58,18 @@ def save(fig, name):
 def fig_risk_bars():
     """The headline chart: volatility and max drawdown, both universes."""
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
-    x = np.arange(len(MAIN4))
+    x = np.arange(len(SHOWN))
     for ax, metric, title in [(axes[0], "ann_vol", "Annualised volatility"),
                               (axes[1], "max_drawdown", "Maximum drawdown")]:
         for k, u in enumerate(UNIVERSES):
             _, res = load(u)
-            vals = res.loc[MAIN4, metric].abs() * 100
+            vals = res.loc[SHOWN, metric].abs() * 100
             bars = ax.bar(x + (k - 0.5) * 0.38, vals, width=0.38,
-                          color=[COLOR[s] for s in MAIN4], alpha=1.0 if u == "main" else 0.45,
+                          color=[COLOR[s] for s in SHOWN], alpha=1.0 if u == "main" else 0.45,
                           edgecolor="black", linewidth=0.4, label=UNI_TITLE[u])
             for b, v in zip(bars, vals):
                 ax.text(b.get_x() + b.get_width() / 2, v + 0.4, f"{v:.1f}", ha="center", fontsize=8)
-        ax.set_xticks(x, [LABEL[s] for s in MAIN4])
+        ax.set_xticks(x, [LABEL[s] for s in SHOWN])
         ax.set_ylabel("%")
         ax.set_title(title)
     axes[0].legend(frameon=False, fontsize=8, loc="upper right")
@@ -82,7 +82,7 @@ def fig_growth():
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True)
     for ax, u in zip(axes, UNIVERSES):
         daily, _ = load(u)
-        for s in MAIN4:
+        for s in SHOWN:
             ax.plot((1 + daily[s]).cumprod(), color=COLOR[s], lw=1.3, label=LABEL[s])
         ax.set_yscale("log")
         ax.set_title(UNI_TITLE[u])
@@ -140,15 +140,15 @@ def fig_crises():
     sub = pd.concat([pd.read_csv(TABLES / f"results_subperiods{sfx(u)}.csv") for u in UNIVERSES])
     periods = list(dict.fromkeys(sub["period"]))
     fig, axes = plt.subplots(1, len(periods), figsize=(11, 3.4), sharey=True)
-    x = np.arange(len(MAIN4))
+    x = np.arange(len(SHOWN))
     for ax, p in zip(np.atleast_1d(axes), periods):
         for k, u in enumerate(UNIVERSES):
             d = sub[(sub.period == p) & (sub.universe == u)].set_index("strategy")
-            vals = d.loc[MAIN4, "total_return"] * 100
-            ax.bar(x + (k - 0.5) * 0.38, vals, width=0.38, color=[COLOR[s] for s in MAIN4],
+            vals = d.loc[SHOWN, "total_return"] * 100
+            ax.bar(x + (k - 0.5) * 0.38, vals, width=0.38, color=[COLOR[s] for s in SHOWN],
                    alpha=1.0 if u == "main" else 0.45, edgecolor="black", linewidth=0.4)
         ax.axhline(0, color="black", lw=0.6)
-        ax.set_xticks(x, [LABEL[s] for s in MAIN4], fontsize=8)
+        ax.set_xticks(x, [LABEL[s] for s in SHOWN], fontsize=8)
         ax.set_title(p, fontsize=9)
     np.atleast_1d(axes)[0].set_ylabel("total return over the period, %")
     fig.suptitle("Crisis periods (solid: with SHY, light: without SHY)", fontsize=10)
