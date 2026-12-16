@@ -14,3 +14,4 @@ Each prompt given to Claude Code, in order, with a one-line note on the result.
 | 8 | 2026-12-17 | Drop NCO and RMT from the report and figures (keep them as counted trials in the DSR); rewrite 3.2 in plain steps | Final_Report_P1_HRP_v2.docx (6 pages, 3-method table); numbers unchanged |
 | 9 | 2026-12-17 | Restructure Results: merge 4.1 and 4.2 into Analysis I (with vs. without SHY); 1/N comparison as Analysis II; crises as Analysis III | v2 docx rebuilt, 6 pages; numbers unchanged |
 | 10 | 2026-12-17 | Is the crisis section required? Shorten Analysis III to the key points only | Kept (promised in the proposal, used by the app Stress agent); cut to 3 sentences; v3 docx, 6 pages |
+| 11 | 2026-12-17 | Slide structure only, matching report v3 (no NCO/RMT, Analysis I-III) | slides_outline.md: 8 slides, about 4 min 50 s |
