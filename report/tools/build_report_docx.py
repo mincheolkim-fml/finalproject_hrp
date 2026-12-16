@@ -1,4 +1,4 @@
-﻿import sys
+import sys
 sys.path.insert(0, r"C:\Users\minro\AppData\Local\Temp\claude\s\428728733939\scratchpad\pylib")
 
 from docx import Document
@@ -228,31 +228,31 @@ for r in note.runs:
 figure(ROOT + r"\figures\fig1_risk_comparison.png",
        "Figure 1. Annualized volatility and maximum drawdown by method (solid: with SHY; light: without SHY)")
 
-subheading("4.1. With a cash-like asset, risk minimization becomes holding cash")
-body("In the 20-ETF universe, the average weight in SHY is 96.6% for minimum-variance and 87.9% for HRP "
-     "(Figure 2, top row). Both methods therefore achieve very low volatility, between 1.4% and "
-     "1.9% a year, largely because they hold a short-term Treasury fund. In this universe, the comparison "
-     "reveals little about how the methods diversify across risky assets.")
+subheading("4.1. Analysis I: With SHY vs. without SHY")
+body("The composition of the universe largely determines how the risk-based methods behave. In the 20-ETF "
+     "universe, the average weight in SHY is 96.6% for minimum-variance and 87.9% for HRP (Figure 2, top row). "
+     "Both methods therefore achieve very low volatility, between 1.4% and 1.9% a year, largely because they "
+     "hold a short-term Treasury fund, and the comparison reveals little about how they diversify across "
+     "risky assets.")
+body("Once SHY is removed, the methods behave very differently (Figure 2, bottom row). Minimum-variance "
+     "concentrates in Treasuries (53% on average) and credit (29%), and its average largest single weight is "
+     "59%. HRP spreads its capital across credit (37%), Treasuries (29%), equities (23%) and real assets (11%); "
+     "its average largest weight is 31%, and its effective number of assets is 6.2, compared with 2.4 for "
+     "minimum-variance. This broader diversification comes at the cost of higher volatility (6.7% against "
+     "5.2%) and higher turnover (14.8% against 11.6% a month), but it also produces the higher Sharpe ratio of "
+     "the two risk-based methods (0.48 against 0.36).")
 
 figure(ROOT + r"\figures\fig3_weights_over_time.png",
-       "Figure 2. Portfolio weights by asset class at each monthly rebalance")
+       "Figure 2. Portfolio weights by asset class at each monthly rebalance (top: with SHY; bottom: without SHY)")
 
-subheading("4.2. Without SHY, HRP diversifies more broadly, but minimum-variance remains less volatile")
-body("Once SHY is removed, the methods behave very differently. Minimum-variance concentrates in Treasuries "
-     "(53% on average) and credit (29%), and its average largest single weight is 59%. HRP spreads its capital "
-     "across credit (37%), Treasuries (29%), equities (23%) and real assets (11%); its average largest weight "
-     "is 31%, and its effective number of assets is 6.2, compared with 2.4 for minimum-variance. This broader "
-     "diversification comes at the cost of higher volatility (6.7% against 5.2%) and higher turnover (14.8% "
-     "against 11.6% a month), but it also produces the highest Sharpe ratio among the risk-based methods (0.48).")
-
-subheading("4.3. No method beats 1/N on a risk-adjusted basis")
+subheading("4.2. Analysis II: Risk-based methods vs. 1/N")
 body("The 1/N portfolio has the highest Sharpe ratio in both universes (0.54), but it pays for it in risk: "
      "without SHY, its volatility is about twice that of HRP (13.8% against 6.7%), and its maximum drawdown "
      "reached −41% to −43%. Moreover, after accounting for fourteen trials, no strategy has a DSR above 0.95; "
      "the highest values are 0.90 for 1/N and 0.84 for HRP without SHY. None of the differences in Sharpe "
      "ratio should therefore be interpreted as statistically significant.")
 
-subheading("4.4. Crisis periods")
+subheading("4.3. Analysis III: Crisis periods")
 body("Figure 3 shows that the source of protection differs across crises. During the 2008 financial crisis, 1/N "
      "lost 39.4%, whereas HRP gained 4.6% with SHY and lost only 6.3% without it. During the COVID-19 crash of "
      "2020, however, HRP without SHY lost 17.1%, compared with 9.6% for minimum-variance, because it entered "
@@ -264,7 +264,7 @@ body("Figure 3 shows that the source of protection differs across crises. During
 figure(ROOT + r"\figures\fig5_crises.png",
        "Figure 3. Total return in three crisis periods (solid: with SHY; light: without SHY)")
 
-subheading("4.5. Hypothesis assessment")
+subheading("4.4. Hypothesis assessment")
 body("With respect to the hypothesis, HRP has lower volatility than 1/N in both universes, which supports the first part. "
      "However, HRP has neither lower volatility nor lower turnover than minimum-variance in either universe, "
      "so the second part of the hypothesis is not supported.")
