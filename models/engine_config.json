@@ -1,0 +1,71 @@
+{
+  "lookback": 252,
+  "execution_lag": 1,
+  "cost_bps": 5.0,
+  "long_only": true,
+  "linkage": "single",
+  "nco_max_clusters": 10,
+  "methods": [
+    "equal_weight",
+    "min_var",
+    "hrp",
+    "nco"
+  ],
+  "cov_variants": [
+    "raw",
+    "rmt"
+  ],
+  "seed": 42,
+  "universes": {
+    "main": [
+      "XLB",
+      "XLE",
+      "XLF",
+      "XLI",
+      "XLK",
+      "XLP",
+      "XLU",
+      "XLV",
+      "XLY",
+      "SPY",
+      "EFA",
+      "EEM",
+      "IEF",
+      "TLT",
+      "LQD",
+      "HYG",
+      "GLD",
+      "DBC",
+      "VNQ",
+      "SHY"
+    ],
+    "ex_shy": [
+      "XLB",
+      "XLE",
+      "XLF",
+      "XLI",
+      "XLK",
+      "XLP",
+      "XLU",
+      "XLV",
+      "XLY",
+      "SPY",
+      "EFA",
+      "EEM",
+      "IEF",
+      "TLT",
+      "LQD",
+      "HYG",
+      "GLD",
+      "DBC",
+      "VNQ"
+    ]
+  },
+  "risk_free": "3-month T-bill (^IRX)",
+  "backtest": [
+    "2005-02-01",
+    "2025-12-31"
+  ],
+  "n_rebalances": 251,
+  "n_trials": 14
+}

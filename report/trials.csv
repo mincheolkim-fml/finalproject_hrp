@@ -1,0 +1,15 @@
+trial,universe,strategy,lookback,linkage,cost_bps,long_only,sharpe_daily,sharpe_annual,note
+1,main,equal_weight,252,single,5.0,True,0.03382024724828217,0.5368797809860271,pre-registered grid
+2,main,min_var_raw,252,single,5.0,True,0.01173301980914539,0.18625591525675939,pre-registered grid
+3,main,min_var_rmt,252,single,5.0,True,0.00987525225465077,0.15676476959901497,pre-registered grid
+4,main,hrp_raw,252,single,5.0,True,0.014750504585148297,0.2341570010701222,pre-registered grid
+5,main,hrp_rmt,252,single,5.0,True,0.015043635734622227,0.23881031380832932,pre-registered grid
+6,main,nco_raw,252,single,5.0,True,0.008264890536768755,0.13120106984076757,pre-registered grid
+7,main,nco_rmt,252,single,5.0,True,0.007769314876931261,0.12333405013028709,pre-registered grid
+8,ex_shy,equal_weight,252,single,5.0,True,0.0337234457927169,0.5353431055181783,post-hoc robustness: SHY removed after seeing main results
+9,ex_shy,min_var_raw,252,single,5.0,True,0.0223935109018254,0.3554859649670626,post-hoc robustness: SHY removed after seeing main results
+10,ex_shy,min_var_rmt,252,single,5.0,True,0.021517841750804664,0.34158514814083096,post-hoc robustness: SHY removed after seeing main results
+11,ex_shy,hrp_raw,252,single,5.0,True,0.030127044483121253,0.4782520046383158,post-hoc robustness: SHY removed after seeing main results
+12,ex_shy,hrp_rmt,252,single,5.0,True,0.03061162478167142,0.48594447839954685,post-hoc robustness: SHY removed after seeing main results
+13,ex_shy,nco_raw,252,single,5.0,True,0.01916488130411557,0.3042330590205662,post-hoc robustness: SHY removed after seeing main results
+14,ex_shy,nco_rmt,252,single,5.0,True,0.017368086556142855,0.2757098266595895,post-hoc robustness: SHY removed after seeing main results
