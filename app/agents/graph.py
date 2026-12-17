@@ -71,9 +71,9 @@ def allocation(s: State) -> dict:
 def stress(s: State) -> dict:
     res, trail = {}, []
     for m, p in s["portfolios"].items():
-        res[m] = T.stress_test(p["weights"])
+        res[m] = T.stress_test(p["weights"], s["date"])
         trail.append(_step("Stress", f"Replay 2008 and 2020 with {T.APP_METHODS[m]} weights",
-                           "stress_test", {"weights": p["weights"]}, res[m]))
+                           "stress_test", {"weights": p["weights"], "date": s["date"]}, res[m]))
     return {"stress": res, "trail": trail}
 
 

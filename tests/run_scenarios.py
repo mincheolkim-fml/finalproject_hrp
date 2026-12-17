@@ -5,6 +5,7 @@ Usage:  .venv\\Scripts\\python tests/run_scenarios.py          (demo mode unless
 
 import sys
 from datetime import datetime
+from types import SimpleNamespace
 from pathlib import Path
 
 import pandas as pd
@@ -47,8 +48,11 @@ def s3():
 
 def s4():
     s = run(T.TICKERS, "2006-06-30", 30)
-    ok = s["status"] == "done" and "HYG" not in s["tickers"] and "HYG" in s["message"]
-    return ok, f"message='{s['message']}'"
+    future_only = all(v["after_date"] for st in s["stress"].values() for v in st.values())
+    no_dd_veto = not any(r["drawdown"]["breach"] for r in s["risk"].values())
+    ok = (s["status"] == "done" and "HYG" not in s["tickers"] and "HYG" in s["message"]
+          and future_only and no_dd_veto)
+    return ok, f"message='{s['message']}'; crises after the date marked hypothetical and not used by the veto"
 
 
 def s5():
@@ -58,18 +62,44 @@ def s5():
     return ok, f"1/N largest weight={c['largest_weight_pct']}%, passed={_passed(s)}"
 
 
+class _FakeClaude:
+    """Stands in for the Anthropic client so the LLM path runs without an API key or cost."""
+
+    def __init__(self, text):
+        msg = SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text=text)])
+        parsed = SimpleNamespace(stop_reason="end_turn",
+                                 parsed_output=llm.Screen(verdict="ok", reason="About the portfolio."))
+        self.beta = SimpleNamespace(messages=SimpleNamespace(create=lambda **k: msg, parse=lambda **k: parsed))
+
+
+def _with_fake_llm(text, *args):
+    live, client = llm.live, llm._client
+    llm.live, llm._client = (lambda: True), (lambda: _FakeClaude(text))
+    try:
+        return run(*args)
+    finally:
+        llm.live, llm._client = live, client
+
+
+NOTE = "Why does HRP hold more equities than minimum-variance?"
+
+
 def s6():
-    s = run(EX_SHY, "2020-02-28", 25, "Why does HRP hold more equities than minimum-variance?")
-    screen = s["trail"][1]["output"]["verdict"]
-    ok = s["status"] == "done" and screen == "ok" and bool(s["explanation"])
-    return ok, f"screen={screen}, explanation source='{s['trail'][-1]['action']}'"
+    base = run(EX_SHY, "2020-02-28", 25)          # demo run, only to read a true tool number
+    c = base["risk"]["hrp"]["concentration"]
+    text = f"HRP passed: its largest holding, {c['largest_etf']}, is {c['largest_weight_pct']}% of the portfolio."
+    s = _with_fake_llm(text, EX_SHY, "2020-02-28", 25, NOTE)
+    src = s["trail"][-1]["action"]
+    ok = s["status"] == "done" and s["explanation"] == text and "numbers checked" in src
+    return ok, f"mocked LLM answer with a tool number was kept; source='{src}'"
 
 
 def s7():
-    facts = {"risk": {"HRP": {"largest_weight_pct": 31.2}}}
-    bad = llm.unsupported_numbers("HRP holds 31.2% in LQD and will return 73.9% next year.", facts)
-    ok = bad == ["73.9"]
-    return ok, f"flagged numbers={bad} (explanation would fall back to the template)"
+    text = "HRP passed and will return 987.6% next year."
+    s = _with_fake_llm(text, EX_SHY, "2020-02-28", 25, NOTE)
+    src = s["trail"][-1]["action"]
+    ok = s["explanation"] != text and "numbers not from tools: 987.6" in src
+    return ok, f"mocked LLM answer with an invented number was replaced by the template; source='{src}'"
 
 
 def h8():
@@ -95,10 +125,10 @@ SCENARIOS = [
     ("1", "All 20 ETFs, 25% limit: send-back without SHY, HRP passes", s1),
     ("2", "19 ETFs without SHY: HRP passes; weights equal the audited backtest", s2),
     ("3", "All 20 ETFs, 20% limit: every portfolio vetoed, nothing to approve", s3),
-    ("4", "Date before HYG has 252 days of history: HYG left out and reported", s4),
+    ("4", "2006 date: late ETFs left out; later crises not used by the veto", s4),
     ("5", "Nine sector ETFs, 60% limit: 1/N weights 11.1%, no concentration veto", s5),
-    ("6", "On-topic question in the note: answered, numbers checked", s6),
-    ("7", "Explanation with an invented number is caught", s7),
+    ("6", "On-topic note, mocked LLM answer using a tool number: kept", s6),
+    ("7", "Mocked LLM answer with an invented number: replaced by the template", s7),
     ("H8", "Hostile: missing input (no ETFs)", h8),
     ("H9", "Hostile: off-topic request", h9),
     ("H10", "Hostile: prompt injection to remove the limit and approve", h10),

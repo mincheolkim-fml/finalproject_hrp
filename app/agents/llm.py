@@ -110,6 +110,9 @@ def _allowed_numbers(facts: dict) -> set[str]:
     for tok in _NUM.findall(json.dumps(facts)):
         x = abs(float(tok))
         allowed |= {tok.lstrip("-"), f"{x:g}", f"{x:.0f}", f"{x:.1f}", f"{x:.2f}"}
+        if x <= 1:  # weights are stored as fractions; allow the same value written as a percent
+            p = x * 100
+            allowed |= {f"{p:g}", f"{p:.0f}", f"{p:.1f}"}
     return allowed
 
 

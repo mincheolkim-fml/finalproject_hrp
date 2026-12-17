@@ -91,8 +91,9 @@ else:
                "Largest ETF": r["concentration"]["largest_etf"],
                "Effective no. of ETFs": r["concentration"]["effective_n"]}
         for period, v in res["stress"][m].items():
-            row[f"{period}: return (%)"] = v["total_return_pct"]
-            row[f"{period}: max drawdown (%)"] = v["max_drawdown_pct"]
+            tag = " [after date, hypothetical]" if v.get("after_date") else ""
+            row[f"{period}{tag}: return (%)"] = v["total_return_pct"]
+            row[f"{period}{tag}: max drawdown (%)"] = v["max_drawdown_pct"]
         rows[names[m]] = row
     summary = pd.DataFrame(rows)
 
@@ -113,7 +114,9 @@ else:
     notes = {p: v["note"] for m in res["stress"] for p, v in res["stress"][m].items() if v["note"]}
     for p, n in notes.items():
         st.caption(f"Stress replay, {p}: {n}")
-    st.caption("Stress tests replay the weights, held fixed, through past crises; they are not forecasts.")
+    st.caption("Stress tests replay the weights, held fixed, through the 2008 and 2020 crises; they are not "
+               "forecasts. A crisis that ends after the chosen date uses later prices: it is shown as "
+               "hypothetical and the Risk agent does not use it.")
     with st.expander("Weights table (%)"):
         st.dataframe(w.round(1), use_container_width=True)
 
