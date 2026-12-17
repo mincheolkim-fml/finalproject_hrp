@@ -6,6 +6,8 @@ FML (QRM3007) Final Project · P3
 
 **App:** https://finalprojecthrp-mckim.streamlit.app/ (demo mode, no API key)
 
+**Demo video (2 min):** https://youtu.be/6JlYc_fPZTg
+
 ## Structure
 | Folder | Contents |
 |---|---|
