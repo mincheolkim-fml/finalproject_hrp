@@ -11,7 +11,7 @@ Numbers come from the audited files in `report/`.
 | 1 | Title | HRP vs. Minimum-Variance vs. 1/N: Does clustering lower portfolio risk? | none | 10 s |
 | 2 | Question | Does HRP lower risk than the two classical answers? | three boxes | 35 s |
 | 3 | Test | An honest test: 20 ETFs, 251 monthly decisions, no peeking | timeline | 35 s |
-| 4 | Analysis I | With cash, risk minimizers hold cash; without it, HRP diversifies most | Figure 2 (weights) | 70 s |
+| 4 | Analysis I | With cash, risk minimizers hold cash; without it, HRP diversifies more than min-variance | Figure 2 (weights) | 70 s |
 | 5 | Analysis II | HRP is less risky than 1/N, but nothing beats 1/N's Sharpe | Figure 1 + mini table | 45 s |
 | 6 | Analysis III | HRP's protection depends on the crisis | Figure 3 (crises) | 25 s |
 | 7 | Product | Portfolio Builder: agents use the frozen model, and a critic can say no | agent flow + screenshot | 40 s |
@@ -35,7 +35,7 @@ Numbers come from the audited files in `report/`.
 - Timeline for one month: **past 252 days → weights at month-end → trade next day → hold 1 month → 5 bp cost**.
 - Three badges: "Late ETFs enter only after 252 days" · "Costs on every strategy, 1/N too" · "All 14 trials counted (DSR)".
 
-### Slide 4 · Analysis I: With cash, risk minimizers hold cash; without it, HRP diversifies most
+### Slide 4 · Analysis I: With cash, risk minimizers hold cash; without it, HRP diversifies more than min-variance
 - Figure: `figures/fig3_weights_over_time.png` (top row: with SHY, bottom row: without SHY).
 - Two callouts:
   - With SHY: average SHY weight **Min-var 97%, HRP 88%**.
@@ -56,7 +56,7 @@ Numbers come from the audited files in `report/`.
 ### Slide 6 · Analysis III: HRP's protection depends on the crisis
 - Figure: `figures/fig5_crises.png`.
 - Two callouts:
-  - 2008: HRP −6.3% vs. 1/N −39.4%.
+  - 2008 (without SHY): HRP −6.3% vs. 1/N −41.4%.
   - 2022 (without SHY): stocks and bonds fell together → HRP −12.1% vs. 1/N −9.7%.
 - If short on time, skip this slide.
 

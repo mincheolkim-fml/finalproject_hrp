@@ -253,7 +253,7 @@ body("The 1/N portfolio has the highest Sharpe ratio in both universes (0.54), b
 
 subheading("4.3. Analysis III: Crisis periods")
 body("Figure 3 shows that the protection offered by HRP depends on the crisis. In the 2008 financial crisis, HRP "
-     "lost far less than 1/N (6.3% without SHY, against 39.4%). In the 2022 rate shock, however, stocks and "
+     "lost far less than 1/N (6.3% against 41.4%, both without SHY). In the 2022 rate shock, however, stocks and "
      "bonds fell together, and without SHY, HRP lost more than 1/N (12.1% against 9.7%). The crisis windows were "
      "chosen after the fact and are used for description only.")
 
