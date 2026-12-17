@@ -19,3 +19,12 @@ FML (QRM3007) Final Project · P3
 | `report` | Result tables (CSV), `prompt_log.md`, report draft |
 
 Project rules: see [CLAUDE.md](CLAUDE.md).
+
+## Run the app locally
+```
+.venv\Scripts\streamlit run app/streamlit_app.py
+```
+Without an API key the app runs in **demo mode** (rule-based note screen, template explanations; all numbers still come from the tools).
+For live mode, put `ANTHROPIC_API_KEY=...` in a `.env` file in this folder (git-ignored), or in Streamlit secrets when deployed.
+
+Agent tests: `.venv\Scripts\python tests/run_scenarios.py` (10 scenarios, 3 hostile; results in `tests/scenario_results.md`).

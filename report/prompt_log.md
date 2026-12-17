@@ -17,3 +17,4 @@ Each prompt given to Claude Code, in order, with a one-line note on the result.
 | 11 | 2026-12-17 | Slide structure only, matching report v3 (no NCO/RMT, Analysis I-III) | slides_outline.md: 8 slides, about 4 min 50 s |
 | 12 | 2026-12-17 | Merge slides 2 and 3 (question + test) | 7 slides, about 4 min 35 s |
 | 13 | 2026-12-17 | Split question and test back into two slides (timeline on slide 3) | 8 slides, about 4 min 45 s |
+| 14 | 2026-12-17 | Build the Portfolio Builder app: agents.md, tools on the frozen engine, LangGraph agents (Supervisor, Allocation, Stress, Risk veto, Explainer), Streamlit UI with demo mode, 10 test scenarios | Demo mode 10/10 scenarios pass (3/3 hostile blocked); app HRP weights match the audited backtest (max diff < 1e-4); live mode not yet tested (no API key) |
