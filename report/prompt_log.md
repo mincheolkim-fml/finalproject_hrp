@@ -21,3 +21,4 @@ Each prompt given to Claude Code, in order, with a one-line note on the result.
 | 15 | 2026-12-17 | Run the independent audit of the app (gates ③ and ④) and fix what it blocks | BLOCK (post-date crisis windows fed the veto; S6/S7 untested LLM path) → fixed → PASS; scenarios 10/10 |
 | 16 | 2026-12-17 | Add the audit limitations to the report; where to run the app; my to-do list | Report v4: user section 5 (grammar fixed) + test results and two limitations; user edits to 4.1/4.2 from v2 carried over; 6 pages |
 | 17 | 2026-12-17 | Add the deployed app URL | Streamlit Community Cloud app checked: loads in demo mode, scenario 1 gives the same verdicts as locally; URL in README |
+| 18 | 2026-12-17 | Check the final report PDF; make a project-structure slide | Final PDF: all must-fix items done; figures/slide_project_structure.png (16:9, 150 dpi) from report/tools/make_structure_slide.py |
