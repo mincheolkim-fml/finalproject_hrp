@@ -1,4 +1,4 @@
-﻿import sys
+import sys
 sys.path.insert(0, r"C:\Users\minro\AppData\Local\Temp\claude\s\428728733939\scratchpad\pylib")
 
 from docx import Document
@@ -9,7 +9,7 @@ from docx.oxml import OxmlElement
 from docx.shared import Inches, Pt
 
 ROOT = r"C:\Users\minro\Desktop\FML\Final Project"
-OUT = ROOT + r"\report\Final_Report_P1_HRP_v3.docx"
+OUT = ROOT + r"\report\Final_Report_P1_HRP_v4.docx"
 FONT = "Times New Roman"
 
 doc = Document()
@@ -231,9 +231,8 @@ figure(ROOT + r"\figures\fig1_risk_comparison.png",
 subheading("4.1. Analysis I: With SHY vs. without SHY")
 body("The composition of the universe largely determines how the risk-based methods behave. In the 20-ETF "
      "universe, the average weight in SHY is 96.6% for minimum-variance and 87.9% for HRP (Figure 2, top row). "
-     "Both methods therefore achieve very low volatility, between 1.4% and 1.9% a year, largely because they "
-     "hold a short-term Treasury fund, and the comparison reveals little about how they diversify across "
-     "risky assets.")
+     "Both methods therefore achieve very low volatility, largely because they hold a short-term Treasury fund, "
+     "and the comparison reveals little about how they diversify across risky assets.")
 body("Once SHY is removed, the methods behave very differently (Figure 2, bottom row). Minimum-variance "
      "concentrates in Treasuries (53% on average) and credit (29%), and its average largest single weight is "
      "59%. HRP spreads its capital across credit (37%), Treasuries (29%), equities (23%) and real assets (11%); "
@@ -246,11 +245,11 @@ figure(ROOT + r"\figures\fig3_weights_over_time.png",
        "Figure 2. Portfolio weights by asset class at each monthly rebalance (top: with SHY; bottom: without SHY)")
 
 subheading("4.2. Analysis II: Risk-based methods vs. 1/N")
-body("The 1/N portfolio has the highest Sharpe ratio in both universes (0.54), but it pays for it in risk: "
-     "without SHY, its volatility is about twice that of HRP (13.8% against 6.7%), and its maximum drawdown "
-     "reached −41% to −43%. Moreover, after accounting for fourteen trials, no strategy has a DSR above 0.95; "
-     "the highest values are 0.90 for 1/N and 0.84 for HRP without SHY. None of the differences in Sharpe "
-     "ratio should therefore be interpreted as statistically significant.")
+body("The 1/N portfolio has the highest Sharpe ratio in both universes (0.54), but it pays for it in risk. "
+     "Without SHY, its volatility is about twice that of HRP (13.8% vs. 6.7%), and its maximum drawdown "
+     "reached −41% to −43%. Moreover, after accounting for fourteen trials, no strategy has a DSR above 0.95 "
+     "(the highest values are 0.90 for 1/N and 0.84 for HRP without SHY). Therefore, none of the differences "
+     "in Sharpe ratio should be interpreted as statistically significant.")
 
 subheading("4.3. Analysis III: Crisis periods")
 body("Figure 3 shows that the protection offered by HRP depends on the crisis. In the 2008 financial crisis, HRP "
@@ -268,20 +267,32 @@ body("With respect to the hypothesis, HRP has lower volatility than 1/N in both 
 
 # ---------------------------------------------------------------- 5. Product
 heading("5. Product: Portfolio Builder")
-body("The frozen engine is deployed as a Streamlit application, Portfolio Builder. A user selects a set of ETFs, "
-     "a date and a maximum acceptable drawdown, and a team of agents built with LangGraph responds. An "
-     "Allocation agent builds the three portfolios, a Stress agent replays the 2008 and 2020 crises, and an "
-     "Explainer agent describes the clusters behind HRP. A Risk agent acts as a critic with veto power: it "
-     "rejects any portfolio with a single weight above 40% or a crisis drawdown beyond the user's limit, and "
-     "states the reason. The user then approves or rejects the final portfolio. Every number shown in the "
-     "application is produced by a Python tool that calls the frozen engine, never by the language model, and "
-     "every agent step is displayed as an audit trail. The engine settings are fixed in a configuration file, "
-     "and the application does not re-estimate or re-tune them.")
-body("The veto rule also translates the first finding into a practical safeguard. When SHY is included in the "
-     "selection, the minimum-variance and HRP portfolios exceed the 40% limit at every rebalance, so the "
-     "Risk agent flags them as concentrated and warns the user.")
-ph = para("[To be added after the application is built: screenshots of a normal request and of a blocked hostile "
-          "request, and the agent pass rate on the ten test scenarios.]", italic=True)
+body("Based on the frozen engine, the Portfolio Builder Streamlit application was created. In the application, a "
+     "user selects a set of ETFs, a date and a maximum acceptable drawdown. Then, four LangGraph-based agents "
+     "respond. The agents are (i) the allocation agent, (ii) the stress agent, (iii) the explainer agent and "
+     "(iv) the risk agent. The allocation agent builds the portfolios, the stress agent replays the crisis "
+     "circumstances, and the explainer agent describes the clusters based on HRP. Lastly, the risk agent "
+     "exercises its veto power, rejecting any portfolio with a single weight above 40% or a crisis drawdown "
+     "beyond the user's limit. After that, the user approves or rejects the final portfolio.")
+body("All the calculations are produced by a Python tool that calls the frozen engine, and the language model "
+     "only provides the explanation. Every step of the process is displayed as an audit trail. The engine "
+     "settings are not changed, and the application does not re-estimate or re-tune them.")
+body("The veto rule connects directly to Analysis I, where including SHY leads the minimum-variance and HRP "
+     "portfolios to exceed the 40% limit at every rebalance. The risk agent flags them as concentrated and "
+     "warns the user in every case.")
+body("The application was tested on ten scenarios in demo mode, three of which were hostile: a missing input, "
+     "an off-topic request and a prompt injection. All ten passed, and the three hostile requests were blocked "
+     "before any portfolio was built. An independent audit also confirmed that the weights computed by the "
+     "application match those of the audited backtest at all 251 rebalancing dates. Two limitations remain. "
+     "First, without an API key, the application runs in a demo mode in which the user's note is screened by "
+     "keyword rules. A politely worded injection can pass this screen, but the note cannot change any number, "
+     "veto or approval option; with an API key, the language model's text is checked for invented numbers, "
+     "but not for false statements written in words. Second, a crisis that ends after the chosen date would "
+     "use prices that were not yet known on that date. Such a crisis is therefore shown only as a hypothetical "
+     "replay and is not used by the risk agent, so for dates before March 2009, no drawdown check is applied.")
+body("The application is shown in more detail in the following screenshots:")
+ph = para("[Screenshots to be added: a normal request in which the risk agent vetoes and approves, and a "
+          "blocked hostile request.]", italic=True)
 for r in ph.runs:
     r.font.highlight_color = 7   # yellow
 
