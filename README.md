@@ -4,7 +4,7 @@ FML (QRM3007) Final Project · P3
 
 **Question:** Does Hierarchical Risk Parity give lower out-of-sample risk than mean-variance (minimum-variance) and 1/N over 2005–2025?
 
-**App:** _URL to be added after deployment_
+**App:** https://finalprojecthrp-mckim.streamlit.app/ (demo mode, no API key)
 
 ## Structure
 | Folder | Contents |
