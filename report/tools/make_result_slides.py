@@ -130,8 +130,61 @@ def analysis3():
     save(fig, "slide_analysis3.png")
 
 
+# ------------------------------------------------------------------ Product
+def product():
+    from matplotlib.patches import FancyArrowPatch
+    fig, ax = canvas("Product: Portfolio Builder",
+                     "Agents use the frozen engine, and a critic can say no")
+    steps = [("You", "ETFs, date, drawdown limit", GRAY),
+             ("Supervisor", "checks inputs, blocks attacks", BLUE),
+             ("Allocation", "1/N · Min-var · HRP (frozen)", GREEN),
+             ("Stress", "replays 2008 and 2020", AMBER),
+             ("Risk (veto)", "one ETF > 40% or loss > limit", RED),
+             ("You approve", "Approve / Reject button", GRAY)]
+    x, w, h, top, step = 1.5, 40, 5.0, 44.5, 6.9
+    for i, (head, sub, (fill, edge)) in enumerate(steps):
+        y = top - h - i * step
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=0.8",
+                                    fc=fill, ec=edge, lw=1.4))
+        ax.text(x + 1.2, y + h / 2, head, fontsize=13, weight="bold", color=edge, va="center")
+        ax.text(x + w - 1.2, y + h / 2, sub, fontsize=11, color=INK, va="center", ha="right")
+        if i < len(steps) - 1:
+            ax.add_patch(FancyArrowPatch((x + 8, y - 0.2), (x + 8, y - step + h + 0.2),
+                                         arrowstyle="-|>", mutation_scale=14, color="#9ca3af", lw=1.6))
+    # screenshot placeholder
+    ax.add_patch(FancyBboxPatch((46, 9.5), 52.5, 35, boxstyle="round,pad=0.3,rounding_size=1.0",
+                                fc="#fafafa", ec="#9ca3af", lw=1.4, ls="--"))
+    ax.text(72.25, 27, "Insert screenshot here\n(Figure 4: veto → rebuilt without SHY → HRP passes)",
+            fontsize=13, color=MUTED, ha="center", va="center")
+    ax.text(46.5, 5.6, "Numbers only from Python tools · 10/10 scenarios · 3/3 attacks blocked",
+            fontsize=11, color=INK, va="center")
+    ax.text(46.5, 2.2, "finalprojecthrp-mckim.streamlit.app", fontsize=12, color="#1d4ed8", va="center")
+    save(fig, "slide_product.png")
+
+
+# ------------------------------------------------------------------ Conclusion
+def conclusion():
+    fig, ax = canvas("Conclusion", "Hypothesis half supported")
+    card(ax, 1.5, 30.5, 47, 12.5, GREEN, "✔  HRP vs. 1/N",
+         ["Lower volatility in both universes", "6.7% vs. 13.8% without SHY"])
+    card(ax, 51.5, 30.5, 47, 12.5, RED, "✘  HRP vs. minimum-variance",
+         ["Not lower volatility: 6.7% vs. 5.2% (without SHY)", "Not lower turnover: 14.8% vs. 11.6% (without SHY)"])
+    takeaways = ["1   “Low risk” depends on the universe: give an optimizer cash, and it takes cash.",
+                 "2   HRP's real strength is broad, stable diversification, not the lowest volatility.",
+                 "3   After costs and 14 trials, no method beats 1/N significantly."]
+    ax.text(1.5, 25.5, "Takeaways", fontsize=15, weight="bold", color=INK, va="center")
+    for k, t in enumerate(takeaways):
+        ax.text(1.5, 21.5 - k * 4.0, t, fontsize=13.5, color=INK, va="center")
+    card(ax, 1.5, 1.0, 97, 7.5, GRAY, "Limits & next steps",
+         ["One 21-year path · post-hoc SHY check · fixed 252-day window  →  other windows, a universe without Treasuries"],
+         size=12)
+    save(fig, "slide_conclusion.png")
+
+
 if __name__ == "__main__":
     results()
     analysis1()
     analysis2()
     analysis3()
+    product()
+    conclusion()
